@@ -1,0 +1,119 @@
+<html>
+<head><title>Ancestors Jk Privacy Policy</title></head>
+<body style="font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 20px; line-height: 1.6;">
+<h1>Ancestors Jk Privacy Policy</h1>
+<pre style="white-space: pre-wrap; font-family: sans-serif;">
+  **Effective date:** 10 December 2026
+**Privacy contact:** Ancestors Jk, ancestors.jkk@gmail.com
+
+This policy describes how Ancestors JK ("we", "us", or "our") handles information when you use the Ancestors JK Android app. The app helps you check suspicious content, learn about scams, and view community warnings. Checks are started by you; the app does not automatically monitor your messages or notifications, block websites, or guarantee that content is safe.
+
+## Information we handle
+
+### Anonymous account and app settings
+
+The app can create an anonymous Firebase account for online features. The account has an identifier but does not require you to provide a name or email address. We use the identifier to operate online features, apply usage limits, and associate certain records with your account. An anonymous identifier can still be personal information.
+
+Your selected scam region, settings, and local Scam Academy progress are stored on your device. Online quiz records, simulation completion, and usage counts are associated with your anonymous account.
+
+### Links, messages, QR codes, and screenshots
+
+You can type, paste, or share content with the app, scan a QR code with the camera, or select an image. Local checks process content on your device. The app does not automatically open scanned links in a browser.
+
+Online link checks send the link to our Firebase backend. When links are found in a message, QR code, or screenshot you choose to scan, the app may automatically request online checks for them. The backend can query DNS providers and domain-registration services, make an HTTPS request to the link's host, and inspect a redirect response. These services and the website may receive technical request information, such as an IP address. If AI analysis is available, the backend may send the link's host and path, without its query string, fragment, or embedded credentials, together with technical indicators to Google Gemini. Avoid scanning links containing sensitive information when possible.
+
+The app may store flagged scan results on your device, including link details and parts of a decoded QR value. Flagged online link results may also be stored with your anonymous account. Local message warnings do not store the submitted message text. Image text and QR contents are processed for the scan; links extracted from them may be sent for online checks as described above.
+
+### AI message checks and simulations
+
+If you choose **Ask AI Check**, your submitted message is sent through Firebase Cloud Functions to Google Gemini for analysis. The submitted analysis text is not saved in Firestore by the app's backend, but usage counts are stored. Do not submit passwords, one-time codes, financial details, or other sensitive information.
+
+Scam Academy simulations send your chat messages and conversation context to Google Gemini. Simulation messages are temporarily stored in Firestore. Conversation history is removed when a simulation finishes; the last generated response and coaching can be retained for retries until the session expires. Sessions expire after 30 minutes and are normally removed by scheduled cleanup within approximately 15 minutes after expiry, although cleanup can be delayed.
+
+You may report an AI response or analysis. The selected output, its source, and your anonymous account identifier are stored for developer review until deleted. Generated output can repeat information you entered; review it before reporting.
+
+### Community reports and samples
+
+You can view approved community warnings and confirm warnings you have encountered. Confirmations are associated with your anonymous account. Counts are not verified unique-person counts.
+
+Plus and Pro accounts can submit a warning for review. Reports should not include names, phone numbers, links, or other identifying details. Approved warnings can be shown to other users. You may also voluntarily submit a private scam sample to the team for review. Samples are associated with your anonymous account and region and are not displayed in the community feed. Remove names, phone numbers, account details, and other sensitive information before submitting them.
+
+Link reports may be combined with shared community warnings and aggregate counts. Shared warnings or counts may remain after account deletion.
+
+### Optional pilot feedback
+
+If you enable Volunteer Pilot in Control Center, you may choose to label scan results as scam, legitimate, or unsure. The local pilot log contains scan type, score, verdict, your label, local day, and app version. It does not contain the scanned message or link and is not uploaded by the pilot feature. You can turn the feature off, export the log, or clear it in Control Center.
+
+### Older app data
+
+If you used an earlier version of the app, your account may contain older household-related records, such as member display names, account identifiers, protection status, and consented alert categories. The current app does not offer that feature. Some shared records may require separate removal by the relevant account owner.
+
+## Plans, limits, and billing
+
+### Plans and limits
+
+| Plan | AI checks per month | Scam Academy lessons | Community |
+|------|---------------------|----------------------|-----------|
+| Free | 3 | Lesson 1 only | Read-only feed |
+| Plus | 30 | Lessons 1-11 | Posting |
+| Pro | 100 | Lessons 1-26 and all personas (Toxic Ex, IRS Agent, Fake Elon) | Posting with a PRO badge |
+
+AI scanner checks and completed Academy simulations count toward the same monthly limit.
+
+### Simulation personas
+
+Scam Academy simulations use AI to role-play scammers (such as Toxic Ex, IRS Agent, and Fake Elon) for education only. No real scam is performed, and you should never enter real codes, PINs, passwords, or account details. Simulation messages are sent to Google Gemini API to generate scammer replies for education. See Google's Gemini API terms for how Google handles API data.
+
+### Billing
+
+Payments are processed by Google Play. We do not receive or store card or other payment details. We store only your purchase token, plan, and plan expiry to verify and apply your subscription.
+
+### Usage quota
+
+To enforce plan limits, we store your monthly AI check count (`aiChecksUsed`) and limit (`aiChecksLimit`) with your anonymous account. If you are offline, checks are counted on your device, stored locally, and applied to the free monthly limit while offline.
+
+## How information is used and shared
+
+We use information to provide scans and education, operate and protect online services, enforce usage limits, review submitted reports, maintain community warnings, and respond to data requests.
+
+We use Google Firebase services for authentication, app verification, databases, and Cloud Functions, and Google Gemini for optional AI features and some online link checks. Online link checks also use Google and Cloudflare DNS services, domain-registration lookup services, and the checked website. These providers process information as needed to provide their services and may handle network and operational data under their own policies:
+
+- [Google Privacy Policy](https://policies.google.com/privacy)
+- [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/)
+
+Authorized people operating Ancestors JK may review submitted samples and AI content reports. Approved community reports are visible to other app users. If you choose to export or share information, it is sent to the destination or app you select.
+
+Firebase callable functions are configured for the `europe-west1` region. Google and other service providers may process information in other locations, including outside your country. Their handling and retention of data are governed by their applicable terms and policies.
+
+## Permissions
+
+Camera permission is requested when you open the QR scanner and is used to read QR codes while the scanner is open. You can use an image from your device instead and can change camera permission in Android settings. The app also uses network access for online features. It does not request notification permission or use notification listener, phone-state, contacts, overlay, Usage Access, or VPN permissions.
+
+## Retention and deletion
+
+Local warnings, settings, Academy progress, and pilot feedback remain on your device until you clear them, delete your data, or remove the app. You can manage local warnings and pilot feedback separately in Control Center. The local data export includes warnings and available account data; it does not include online link history, scam samples, or pilot feedback. Pilot feedback has its own export.
+
+Simulation records have the expiry described above. Account-associated usage data, online link warnings, AI content reports, community confirmations, and submitted samples can remain until deleted. There is no automatic retention period specified for submitted samples or AI reports. Shared link-check results may be cached for reuse; a cached result can remain in the database beyond its 24-hour reuse period.
+
+To request deletion, open **Control Center > Delete my data**. The app attempts to remove supported account data and the anonymous account before clearing local history, progress, settings, and pilot feedback. If the online request fails, local data is kept so you can retry, but some online records may already have been deleted. Shared community link reports and aggregate counts may remain, and certain data from older app versions may require separate removal. Data left behind by accounts deleted before the updated cleanup was deployed may require administrator assistance.
+
+If you cannot complete deletion in the app, contact us using the privacy contact above. We will handle requests subject to applicable law and any information needed to identify the relevant records.
+
+## Security
+
+The app uses Firebase authentication and App Check for supported online functions, and Firestore access is governed by security rules. No method of storage or transmission is completely secure. Do not enter real passwords, PINs, one-time codes, or account details into simulations, reports, or AI checks.
+
+## Children
+
+Do not submit a child's personal information through a scan, simulation, or community report unless you are authorized to do so. If you believe a child's information has been submitted, contact us using the privacy contact above.
+
+## Your choices and rights
+
+You can choose whether to use the camera, AI checks, simulations, community submissions, and pilot feedback. You can use the in-app controls described above to manage or request deletion of data. Depending on where you live, you may have rights to access, correct, delete, or object to certain processing of your personal information. Contact us to make a request; applicable law may provide additional rights or exceptions.
+
+## Changes to this policy
+
+We may update this policy when the app or our practices change. We will update the effective date when a revised policy is published.
+</pre>
+</body>
+</html>
