@@ -4,30 +4,198 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ancestors JK Privacy Policy</title>
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
 <style>
+  :root {
+    --bg: #fff;
+    --text: #333;
+    --card: #fff;
+    --card-border: #e3e8ef;
+    --heading: #111;
+    --accent: #1a73e8;
+    --soft: #f1f5fb;
+    --code: #f1f3f4;
+    --th: #e8f0fe;
+    --th-text: #174ea6;
+    --stripe: #f8f9fa;
+    --table-border: #ddd;
+    --shadow: 0 2px 10px rgba(16, 24, 40, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #121212;
+    --text: #e0e0e0;
+    --card: #1c1c1e;
+    --card-border: #2c2c2e;
+    --heading: #f5f5f5;
+    --accent: #1a73e8;
+    --soft: #1a2433;
+    --code: #2a2a2d;
+    --th: #1a2a44;
+    --th-text: #8ab4f8;
+    --stripe: #212124;
+    --table-border: #3a3a3c;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    max-width: 800px;
-    margin: auto;
-    padding: 24px;
+    margin: 0;
     line-height: 1.7;
-    color: #333;
-    background: #fff;
+    color: var(--text);
+    background: var(--bg);
+    transition: background 0.2s, color 0.2s;
   }
-  h1 { color: #111; font-size: 2em; border-bottom: 3px solid #1a73e8; padding-bottom: 10px; }
-  h2 { color: #1a73e8; margin-top: 2em; border-bottom: 1px solid #e3e8ef; padding-bottom: 6px; }
-  h3 { color: #222; margin-top: 1.5em; }
-  a { color: #1a73e8; }
-  code { background: #f1f3f4; padding: 2px 6px; border-radius: 4px; font-size: 0.95em; }
-  ul { padding-left: 1.4em; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  .brand { font-weight: 800; font-size: 1.15em; letter-spacing: 0.3px; }
+  .theme-toggle {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 1em;
+    cursor: pointer;
+  }
+  .theme-toggle:hover { background: rgba(255, 255, 255, 0.3); }
+  .toc {
+    position: sticky;
+    top: 56px;
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--card-border);
+    padding: 10px 24px;
+  }
+  .toc-inner { max-width: 800px; margin: auto; }
+  .toc ul {
+    list-style: none;
+    margin: 0 0 10px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .toc a {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 600;
+    border: 1px solid var(--card-border);
+  }
+  .toc a:hover { background: var(--accent); color: #fff; }
+  .search {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 1em;
+  }
+  .search-count { font-size: 0.85em; margin-top: 4px; min-height: 1.2em; }
+  main { max-width: 800px; margin: auto; padding: 24px; }
+  h1 { color: var(--heading); font-size: 2em; border-bottom: 3px solid var(--accent); padding-bottom: 10px; margin-top: 0; }
+  h2 { color: var(--accent); margin-top: 0; border-bottom: 1px solid var(--card-border); padding-bottom: 6px; }
+  h3 { color: var(--heading); margin-top: 1.5em; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 170px;
+  }
+  .card h3:first-of-type { margin-top: 0.5em; }
+  a { color: var(--accent); }
+  code { background: var(--code); padding: 2px 6px; border-radius: 4px; font-size: 0.95em; }
+  ul.plain { padding-left: 1.4em; }
+  .table-wrap { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; margin: 1em 0; }
-  th, td { border: 1px solid #ddd; padding: 10px; text-align: left; vertical-align: top; }
-  th { background: #e8f0fe; color: #174ea6; }
-  tr:nth-child(even) td { background: #f8f9fa; }
-  .meta { background: #f8f9fa; border-left: 4px solid #1a73e8; padding: 4px 16px; margin: 1.2em 0; }
+  th, td { border: 1px solid var(--table-border); padding: 10px; text-align: left; vertical-align: top; }
+  th { background: var(--th); color: var(--th-text); }
+  tr:nth-child(even) td { background: var(--stripe); }
+  .meta { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 4px 16px; margin: 1.2em 0; }
+  mark { background: #ffe066; color: #111; border-radius: 3px; padding: 0 2px; }
+  .to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 40;
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 1.3em;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; }
+  @media (max-width: 600px) {
+    .topbar, .toc { padding-left: 14px; padding-right: 14px; }
+    main { padding: 14px; }
+    .card { padding: 16px; border-radius: 12px; }
+    h1 { font-size: 1.6em; }
+    .toc ul { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .toc a { white-space: nowrap; }
+    .card { scroll-margin-top: 150px; }
+  }
 </style>
 </head>
 <body>
+
+<header class="topbar">
+  <span class="brand">Ancestors Jk</span>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark or light theme">🌙</button>
+</header>
+
+<nav class="toc" aria-label="Table of contents">
+  <div class="toc-inner">
+    <ul>
+      <li><a href="#information">Information we handle</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#how-used">How information is used</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#retention">Retention</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#choices">Choices</a></li>
+      <li><a href="#changes">Changes</a></li>
+    </ul>
+    <input class="search" id="search" type="search" placeholder="Search this policy..." aria-label="Search this policy">
+    <div class="search-count" id="searchCount" aria-live="polite"></div>
+  </div>
+</nav>
+
+<main id="policy">
 
 <h1>Ancestors JK Privacy Policy</h1>
 
@@ -38,6 +206,7 @@
 
 <p>This policy describes how Ancestors JK ("we", "us", or "our") handles information when you use the Ancestors JK Android app. The app helps you check suspicious content, learn about scams, and view community warnings. Checks are started by you; the app does not automatically monitor your messages or notifications, block websites, or guarantee that content is safe.</p>
 
+<section class="card" id="information">
 <h2>Information we handle</h2>
 
 <h3>Anonymous account and app settings</h3>
@@ -77,11 +246,14 @@
 <h3>Older app data</h3>
 
 <p>If you used an earlier version of the app, your account may contain older household-related records, such as member display names, account identifiers, protection status, and consented alert categories. The current app does not offer that feature. Some shared records may require separate removal by the relevant account owner.</p>
+</section>
 
+<section class="card" id="plans">
 <h2>Plans, limits, and billing</h2>
 
 <h3>Plans and limits</h3>
 
+<div class="table-wrap">
 <table>
   <thead>
     <tr>
@@ -112,6 +284,7 @@
     </tr>
   </tbody>
 </table>
+</div>
 
 <p>AI scanner checks and completed Academy simulations count toward the same monthly limit.</p>
 
@@ -126,14 +299,16 @@
 <h3>Usage quota</h3>
 
 <p>To enforce plan limits, we store your monthly AI check count (<code>aiChecksUsed</code>) and limit (<code>aiChecksLimit</code>) with your anonymous account. If you are offline, checks are counted on your device, stored locally, and applied to the free monthly limit while offline.</p>
+</section>
 
+<section class="card" id="how-used">
 <h2>How information is used and shared</h2>
 
 <p>We use information to provide scans and education, operate and protect online services, enforce usage limits, review submitted reports, maintain community warnings, and respond to data requests.</p>
 
 <p>We use Google Firebase services for authentication, app verification, databases, and Cloud Functions, and Google Gemini for optional AI features and some online link checks. Online link checks also use Google and Cloudflare DNS services, domain-registration lookup services, and the checked website. These providers process information as needed to provide their services and may handle network and operational data under their own policies:</p>
 
-<ul>
+<ul class="plain">
   <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
   <li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></li>
 </ul>
@@ -141,11 +316,15 @@
 <p>Authorized people operating Ancestors JK may review submitted samples and AI content reports. Approved community reports are visible to other app users. If you choose to export or share information, it is sent to the destination or app you select.</p>
 
 <p>Firebase callable functions are configured for the <code>europe-west1</code> region. Google and other service providers may process information in other locations, including outside your country. Their handling and retention of data are governed by their applicable terms and policies.</p>
+</section>
 
+<section class="card" id="permissions">
 <h2>Permissions</h2>
 
 <p>Camera permission is requested when you open the QR scanner and is used to read QR codes while the scanner is open. You can use an image from your device instead and can change camera permission in Android settings. The app also uses network access for online features. It does not request notification permission or use notification listener, phone-state, contacts, overlay, Usage Access, or VPN permissions.</p>
+</section>
 
+<section class="card" id="retention">
 <h2>Retention and deletion</h2>
 
 <p>Local warnings, settings, Academy progress, and pilot feedback remain on your device until you clear them, delete your data, or remove the app. You can manage local warnings and pilot feedback separately in Control Center. The local data export includes warnings and available account data; it does not include online link history, scam samples, or pilot feedback. Pilot feedback has its own export.</p>
@@ -155,22 +334,107 @@
 <p>To request deletion, open <strong>Control Center &gt; Delete my data</strong>. The app attempts to remove supported account data and the anonymous account before clearing local history, progress, settings, and pilot feedback. If the online request fails, local data is kept so you can retry, but some online records may already have been deleted. Shared community link reports and aggregate counts may remain, and certain data from older app versions may require separate removal. Data left behind by accounts deleted before the updated cleanup was deployed may require administrator assistance.</p>
 
 <p>If you cannot complete deletion in the app, contact us using the privacy contact above. We will handle requests subject to applicable law and any information needed to identify the relevant records.</p>
+</section>
 
+<section class="card" id="security">
 <h2>Security</h2>
 
 <p>The app uses Firebase authentication and App Check for supported online functions, and Firestore access is governed by security rules. No method of storage or transmission is completely secure. Do not enter real passwords, PINs, one-time codes, or account details into simulations, reports, or AI checks.</p>
+</section>
 
+<section class="card" id="children">
 <h2>Children</h2>
 
 <p>Do not submit a child's personal information through a scan, simulation, or community report unless you are authorized to do so. If you believe a child's information has been submitted, contact us using the privacy contact above.</p>
+</section>
 
+<section class="card" id="choices">
 <h2>Your choices and rights</h2>
 
 <p>You can choose whether to use the camera, AI checks, simulations, community submissions, and pilot feedback. You can use the in-app controls described above to manage or request deletion of data. Depending on where you live, you may have rights to access, correct, delete, or object to certain processing of your personal information. Contact us to make a request; applicable law may provide additional rights or exceptions.</p>
+</section>
 
+<section class="card" id="changes">
 <h2>Changes to this policy</h2>
 
 <p>We may update this policy when the app or our practices change. We will update the effective date when a revised policy is published.</p>
+</section>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var toggle = document.getElementById("themeToggle");
+    function paint() { toggle.textContent = root.getAttribute("data-theme") === "dark" ? "☀️" : "🌙"; }
+    paint();
+    toggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      paint();
+    });
+
+    var toTop = document.getElementById("toTop");
+    window.addEventListener("scroll", function () {
+      toTop.classList.toggle("show", window.scrollY > 400);
+    });
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    var policy = document.getElementById("policy");
+    var input = document.getElementById("search");
+    var count = document.getElementById("searchCount");
+
+    function clearMarks() {
+      var marks = policy.querySelectorAll("mark");
+      marks.forEach(function (m) {
+        var parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+    }
+
+    function highlight(term) {
+      clearMarks();
+      count.textContent = "";
+      if (term.length < 2) return;
+      var lower = term.toLowerCase();
+      var walker = document.createTreeWalker(policy, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      var total = 0;
+      var first = null;
+      nodes.forEach(function (node) {
+        var text = node.nodeValue;
+        var idx = text.toLowerCase().indexOf(lower);
+        if (idx < 0) return;
+        var frag = document.createDocumentFragment();
+        var pos = 0;
+        while (idx >= 0) {
+          frag.appendChild(document.createTextNode(text.slice(pos, idx)));
+          var mark = document.createElement("mark");
+          mark.textContent = text.slice(idx, idx + term.length);
+          frag.appendChild(mark);
+          if (!first) first = mark;
+          total++;
+          pos = idx + term.length;
+          idx = text.toLowerCase().indexOf(lower, pos);
+        }
+        frag.appendChild(document.createTextNode(text.slice(pos)));
+        node.parentNode.replaceChild(frag, node);
+      });
+      count.textContent = total === 0 ? "No matches found." : total + (total === 1 ? " match" : " matches");
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    input.addEventListener("input", function () { highlight(input.value.trim()); });
+  })();
+</script>
 
 </body>
 </html>
+
